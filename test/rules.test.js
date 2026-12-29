@@ -41,8 +41,18 @@ const CASES = {
     no: ['It affects 2 million people', 'You may win a prize', 'The soldiers march 20 miles', 'They march 10,000 steps']
   },
   absolute: {
-    yes: ['It is safe for everyone', 'Prices will never rise', 'All vaccines are tested', 'It is 100% safe'],
-    no: ['Some people are affected', 'It was fine after all', 'They were not there at all']
+    yes: [
+      'It is safe for everyone', 'Prices will never rise', 'All vaccines are tested', 'It is 100% safe',
+      'It is not safe, and everyone knows it', 'It is not safe and everyone knows it',
+      'It is not surprising that all vaccines are tested', 'It is not only safe for all adults',
+      'Not everyone agrees, but it never fails', 'Not all roads are open, but all bridges are'
+    ],
+    no: [
+      'Some people are affected', 'It was fine after all', 'They were not there at all',
+      'Not all vaccines are tested', 'Not everyone knows the timetable', 'Not every road is open',
+      'The vaccine was not tested on everyone', "It doesn't work for everybody", 'It hasn’t been tested on everyone',
+      'The shop cannot repair everything'
+    ]
   },
   'common-knowledge': {
     yes: [

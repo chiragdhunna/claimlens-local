@@ -23,6 +23,10 @@
     '\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b'
   ].join('|'), 'gi');
 
+  // "Not all" and "not tested on everyone" admit exceptions. The "not" has to be close by and in the
+  // same part of the sentence, so "it is not safe, and everyone knows it" still counts as absolute.
+  const NOT_NEGATED = "(?<!(?:\\b(?:not|cannot)|n't) (?!(?:only|just)\\b)(?:(?!(?:and|but|or|so|as|because|that|what|if)\\b)\\w[\\w'-]* ){0,3})";
+
   const RULES = [
     {
       id: 'number', label: 'Specific number', weight: 3,
@@ -61,8 +65,9 @@
       id: 'absolute', label: 'Absolute wording', weight: 2,
       ask: 'Are there exceptions? Does the source really cover every case?',
       patterns: [
-        /(?<!\b(?:after|at|over) )\ball\b(?! (?:right|over)\b)/i,
-        /\b(?:every|everyone|everybody|everything|always|never|nobody|no one|completely|totally|entirely|guaranteed?|the only|zero risk|risk-free|impossible)\b/i,
+        new RegExp(`${NOT_NEGATED}(?<!\\b(?:after|at|over) )\\ball\\b(?! (?:right|over)\\b)`, 'i'),
+        new RegExp(`${NOT_NEGATED}\\b(?:every|everyone|everybody|everything)\\b`, 'i'),
+        /\b(?:always|never|nobody|no one|completely|totally|entirely|guaranteed?|the only|zero risk|risk-free|impossible)\b/i,
         /\b100 ?(?:%|percent)/i
       ]
     },
