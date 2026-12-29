@@ -10,6 +10,13 @@ test('splits sentences but keeps decimals, web addresses and quotes whole', () =
   assert.deepEqual(splitSentences('First line\nSecond line'), ['First line', 'Second line']);
 });
 
+test('a Unicode ellipsis ends a sentence unless followed by lowercase text', () => {
+  assert.deepEqual(splitSentences('Prices rose sharply… The bank acted quickly.'), ['Prices rose sharply…', 'The bank acted quickly.']);
+  assert.deepEqual(splitSentences('He waited… and then left.'), ['He waited… and then left.']);
+  assert.deepEqual(splitSentences('She said "prices rose…" The bank acted quickly.'), ['She said "prices rose…"', 'The bank acted quickly.']);
+  assert.deepEqual(extractClaims('Prices rose sharply… The bank acted quickly.').claims.map(claim => claim.text), ['Prices rose sharply', 'The bank acted quickly']);
+});
+
 test('abbreviations do not end a sentence', () => {
   assert.deepEqual(splitSentences('Dr. Smith said it is safe. It is not.'), ['Dr. Smith said it is safe.', 'It is not.']);
   assert.deepEqual(splitSentences('The U.S. economy grew. It began on Jan. 5 last year.'), ['The U.S. economy grew.', 'It began on Jan. 5 last year.']);

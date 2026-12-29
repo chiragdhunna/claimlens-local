@@ -48,9 +48,10 @@
     const sentences = [];
     for (const line of text.split(/\r?\n/)) {
       let current = '';
-      // A sentence ends at . ! or ? followed by a space, so 3.5 and example.com stay whole.
-      for (const piece of line.split(/(?<=[.!?]["”’')\]]*)\s+/)) {
+      // A sentence ends at . ! ? or … followed by a space, so 3.5 and example.com stay whole.
+      for (const piece of line.split(/(?<=[.!?…]["”’')\]]*)\s+/)) {
         const carriesOn = TITLE.test(current) ||
+          (/…["”’')\]]*$/.test(current) && /^\p{Ll}/u.test(piece)) ||
           (ABBREVIATION.test(current) && /^[a-z\d]/.test(piece)) ||
           (NAME_INITIAL.test(current) && !LETTER_LABEL.test(current) && /^\p{Lu}/u.test(piece));
         if (current && !carriesOn) { sentences.push(current); current = ''; }
@@ -63,7 +64,7 @@
 
   function cleanClaim(sentence) {
     const text = sentence.replace(/^[\s"“‘'(\[•*-]+/, '').replace(/[\s"”’')\]]+$/, '');
-    return ABBREVIATION.test(text) ? text : text.replace(/\.+$/, '');
+    return ABBREVIATION.test(text) ? text : text.replace(/[.…]+$/, '');
   }
 
   function findFlags(text) {
